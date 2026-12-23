@@ -40,29 +40,6 @@ python main.py --help
 
 Nếu thấy các tùy chọn `--benchmark` và `--plot-only`, đã có thể chạy thí nghiệm.
 
-## Chạy thử
-
-- Có thể thử B1 trên Breast Cancer mà không cần tải MNIST. Để chạy cả bốn thí nghiệm ngay, giữ nguyên cấu hình và chuyển đến [Chạy các thí nghiệm](#chạy-các-thí-nghiệm).
-
-**Trong trình soạn thảo**, mở [configs/config.yaml](configs/config.yaml). Đổi giá trị của bốn khóa theo cột *Giá trị chạy thử*, giữ nguyên những dòng khác rồi lưu tệp.
-
-| Khóa trong YAML | Giá trị chạy thử | Giá trị mặc định cần khôi phục |
-|---|---|---|
-| `seeds` | `[42]` | `[42, 123, 666]` |
-| `datasets` | `[breast_cancer]` | `[breast_cancer, mnist]` |
-| `budget` | `1` | `8` |
-| `output` | `results/smoke` | `results` |
-
-**Trong terminal**, chạy B1 với cấu hình vừa lưu.
-
-```bash
-python main.py --benchmark B1
-```
-
-Khi hoàn tất, mở `results/smoke/latest/summary.md`. Sau đó, xuất hiện bảy dòng kết quả gồm sáu mô hình và một mốc so sánh. Với `budget: 1`, mỗi mô hình chỉ thử một cấu hình nên kết quả này chỉ dùng để kiểm tra cài đặt.
-
-**Khôi phục bốn giá trị mặc định** trước khi chạy đầy đủ. Kết quả chạy thử vẫn nằm trong `results/smoke/`.
-
 ## Chạy các thí nghiệm
 
 > **Mỗi lần huấn luyện thành công sẽ thay toàn bộ thư mục `latest/` trong `output`.** Nếu muốn giữ kết quả cũ, hãy đổi `output` trước khi chạy. Chạy riêng B2 sẽ chỉ lưu kết quả của B2 trong `latest/`.
@@ -129,13 +106,11 @@ Hai bộ dữ liệu khác nhau cả về số mẫu, số lớp và loại đ�
 | Nội dung tìm hiểu | Tệp liên quan |
 |---|---|
 | Nguyên lý, giả định và công thức của từng thuật toán | [Cơ sở lý thuyết](docs/THEORY.md) |
-| Các bảng số liệu và cách diễn giải từ phiên bản trước | [Kết quả thực nghiệm](docs/RESULTS.md) |
 | Thay đổi số mẫu, số chiều, mức nhiễu hoặc nơi lưu kết quả | [Cấu hình](configs/config.yaml) |
 | Nạp dữ liệu, lấy mẫu và tạo pipeline | [datasets.py](src/data/datasets.py) · [preprocessing.py](src/data/preprocessing.py) |
 | Định nghĩa mô hình và phạm vi siêu tham số | [models.py](src/models/models.py) |
 | Điều phối từng thí nghiệm và đánh giá mô hình | [benchmarks.py](src/experiments/benchmarks.py) · [evaluation.py](src/analysis/evaluation.py) |
 | Xuất bảng và vẽ biểu đồ | [outputs.py](src/analysis/outputs.py) · [visualization.py](src/analysis/visualization.py) |
-| Đánh giá thiết kế và giới hạn nghiên cứu | [Review dự án](docs/reviews/PROJECT_REVIEW.md) |
 
 Sau khi clone, mã nguồn nằm trong `src/`, cấu hình trong `configs/` và tài liệu trong `docs/`. Chương trình tự tạo `data/cache/` khi tải MNIST và `results/` khi chạy với cấu hình mặc định. Git bỏ qua các tệp sinh ra trong hai thư mục này.
 
