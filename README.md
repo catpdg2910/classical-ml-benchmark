@@ -1,8 +1,8 @@
-# Classical Machine Learning: A Survey and Benchmark
+# Classical Machine Learning: Đánh giá thực nghiệm các thuật toán học máy cổ điển trong bài toán phân loại
 
 Khi có ít dữ liệu, mô hình nào học tốt hơn? Nếu giảm 784 đặc trưng xuống còn 9 hoặc gán sai một phần nhãn huấn luyện, kết quả thay đổi ra sao?
 
-Dự án dùng **scikit-learn** để so sánh sáu thuật toán phân loại trên **Breast Cancer Wisconsin Diagnostic** và **MNIST**. Bốn thí nghiệm đánh giá chất lượng dự đoán, thời gian chạy và độ nhạy của từng mô hình khi dữ liệu thay đổi.
+Trong nội dung của BTL này, nhóm dùng **scikit-learn** để so sánh sáu thuật toán phân loại trên **Breast Cancer Wisconsin Diagnostic** và **MNIST**. Bốn thí nghiệm đánh giá chất lượng dự đoán, thời gian chạy và độ nhạy của từng mô hình khi dữ liệu thay đổi.
 
 [Cài đặt](#cài-đặt) · [Chạy thử](#chạy-thử) · [Chạy toàn bộ](#chạy-các-thí-nghiệm) · [Đọc kết quả](#đọc-kết-quả) · [Cơ sở lý thuyết](docs/THEORY.md) · [Kết quả và phân tích](docs/RESULTS.md)
 
@@ -15,11 +15,11 @@ Dự án dùng **scikit-learn** để so sánh sáu thuật toán phân loại t
 | **B3** · Giảm chiều | Khi giảm từ 784 xuống 9 chiều bằng PCA hoặc LDA, điểm số và thời gian chạy thay đổi thế nào? | MNIST | Logistic Regression, Linear SVM |
 | **B4** · Nhiễu nhãn | Mô hình nào giảm điểm nhiều nhất khi 5–30% nhãn huấn luyện bị lật? | Breast Cancer | Linear SVM, Decision Tree, Random Forest, AdaBoost |
 
-**Macro-F1** là trung bình điểm F1 của các lớp. Dự án dùng chỉ số này để xếp hạng vì mỗi lớp có trọng số như nhau. Trong B1, `DummyClassifier` luôn dự đoán lớp phổ biến nhất trong tập huấn luyện để làm mốc so sánh.
+**Macro-F1** là trung bình điểm F1 của các lớp. Nhóm dùng chỉ số này để xếp hạng vì mỗi lớp có trọng số như nhau. Trong B1, `DummyClassifier` luôn dự đoán lớp phổ biến nhất trong tập huấn luyện để làm mốc so sánh.
 
 ## Cài đặt
 
-Dùng **Python 3.11–3.13** và `pip`. Sau khi clone hoặc giải nén dự án, mở terminal tại thư mục chứa [main.py](main.py) và [requirements.txt](requirements.txt). Chạy tất cả lệnh từ thư mục này.
+Dùng **Python 3.11–3.13** và `pip`. Sau khi clone hoặc giải nén file zip, mở terminal tại thư mục chứa [main.py](main.py) và [requirements.txt](requirements.txt). Chạy tất cả lệnh từ thư mục này.
 
 **1. Tạo và kích hoạt môi trường ảo** theo hệ điều hành và terminal đang dùng.
 
@@ -29,7 +29,7 @@ Dùng **Python 3.11–3.13** và `pip`. Sau khi clone hoặc giải nén dự á
 | Windows PowerShell | `py -m venv .venv` | `.\.venv\Scripts\Activate.ps1` |
 | Windows Command Prompt | `py -m venv .venv` | `.venv\Scripts\activate.bat` |
 
-Nếu máy dùng lệnh `python` thay cho `python3` hoặc `py`, bạn có thể tạo môi trường bằng `python -m venv .venv`.
+Nếu máy dùng lệnh `python` thay cho `python3` hoặc `py`, có thể tạo môi trường bằng `python -m venv .venv`.
 
 **2. Cài thư viện và kiểm tra chương trình** trong môi trường vừa kích hoạt.
 
@@ -38,11 +38,11 @@ python -m pip install -r requirements.txt
 python main.py --help
 ```
 
-Nếu thấy các tùy chọn `--benchmark` và `--plot-only`, bạn đã có thể chạy thí nghiệm.
+Nếu thấy các tùy chọn `--benchmark` và `--plot-only`, đã có thể chạy thí nghiệm.
 
 ## Chạy thử
 
-Bạn có thể thử B1 trên Breast Cancer mà không cần tải MNIST. Để chạy cả bốn thí nghiệm ngay, giữ nguyên cấu hình và chuyển đến [Chạy các thí nghiệm](#chạy-các-thí-nghiệm).
+- Có thể thử B1 trên Breast Cancer mà không cần tải MNIST. Để chạy cả bốn thí nghiệm ngay, giữ nguyên cấu hình và chuyển đến [Chạy các thí nghiệm](#chạy-các-thí-nghiệm).
 
 **Trong trình soạn thảo**, mở [configs/config.yaml](configs/config.yaml). Đổi giá trị của bốn khóa theo cột *Giá trị chạy thử*, giữ nguyên những dòng khác rồi lưu tệp.
 
@@ -59,7 +59,7 @@ Bạn có thể thử B1 trên Breast Cancer mà không cần tải MNIST. Để
 python main.py --benchmark B1
 ```
 
-Khi hoàn tất, mở `results/smoke/latest/summary.md`. Bạn sẽ thấy bảy dòng kết quả gồm sáu mô hình và một mốc so sánh. Với `budget: 1`, mỗi mô hình chỉ thử một cấu hình nên kết quả này chỉ dùng để kiểm tra cài đặt.
+Khi hoàn tất, mở `results/smoke/latest/summary.md`. Sau đó, xuất hiện bảy dòng kết quả gồm sáu mô hình và một mốc so sánh. Với `budget: 1`, mỗi mô hình chỉ thử một cấu hình nên kết quả này chỉ dùng để kiểm tra cài đặt.
 
 **Khôi phục bốn giá trị mặc định** trước khi chạy đầy đủ. Kết quả chạy thử vẫn nằm trong `results/smoke/`.
 
@@ -126,7 +126,7 @@ Hai bộ dữ liệu khác nhau cả về số mẫu, số lớp và loại đ�
 
 ## Cấu trúc dự án
 
-| Bạn muốn tìm hiểu | Tệp liên quan |
+| Nội dung tìm hiểu | Tệp liên quan |
 |---|---|
 | Nguyên lý, giả định và công thức của từng thuật toán | [Cơ sở lý thuyết](docs/THEORY.md) |
 | Các bảng số liệu và cách diễn giải từ phiên bản trước | [Kết quả thực nghiệm](docs/RESULTS.md) |
@@ -141,11 +141,36 @@ Sau khi clone, mã nguồn nằm trong `src/`, cấu hình trong `configs/` và 
 
 ## Tài liệu tham khảo
 
-1. Scholz và Wimmer (2021). [A comparison of classification methods across different data complexity scenarios and datasets](https://doi.org/10.1016/j.eswa.2020.114217).
-2. Alshammari, Bencsik và Ali (2026). [A Survey of Six Classical Classifiers](https://doi.org/10.3390/a19010037).
-3. Caruana và Niculescu-Mizil (2006). [An Empirical Comparison of Supervised Learning Algorithms](https://www.cs.cornell.edu/~caruana/ctp/ct.papers/caruana.icml06.pdf).
-4. Demšar (2006). [Statistical Comparisons of Classifiers over Multiple Data Sets](https://jmlr.org/papers/v7/demsar06a.html).
-5. Scikit-learn 1.6. [User Guide](https://scikit-learn.org/1.6/user_guide.html) và [Common pitfalls](https://scikit-learn.org/1.6/common_pitfalls.html).
-6. Wolberg và cộng sự. [Breast Cancer Wisconsin (Diagnostic)](https://doi.org/10.24432/C5DW2B), UCI Machine Learning Repository.
-7. LeCun và cộng sự (1998). [Gradient-Based Learning Applied to Document Recognition](https://doi.org/10.1109/5.726791).
-8. Dữ liệu MNIST. [Keras](https://keras.io/2/api/datasets/mnist/) và [TensorFlow Datasets](https://www.tensorflow.org/datasets/catalog/mnist).
+1. G. James, D. Witten, T. Hastie, R. Tibshirani, and J. Taylor,
+   [*An Introduction to Statistical Learning: with Applications in Python*](https://doi.org/10.1007/978-3-031-38747-0).
+   Springer, 2023.
+
+2. The scikit-learn developers,
+   [*scikit-learn 1.6.1 User Guide*](https://scikit-learn.org/1.6/user_guide.html),
+   secs. 1–3 and 6. Accessed Dec. 23, 2026.
+
+3. W. Wolberg, O. Mangasarian, N. Street, and W. Street,
+   [“Breast Cancer Wisconsin (Diagnostic)”](https://doi.org/10.24432/C5DW2B),
+   UCI Machine Learning Repository, 1993. [Dataset].
+
+4. Keras,
+   [“MNIST digits classification dataset”](https://keras.io/api/datasets/mnist/),
+   *Keras 3 API Documentation*. Accessed Dec. 23, 2026.
+
+5. F. Pedregosa *et al.*,
+   [“Scikit-learn: Machine Learning in Python”](https://www.jmlr.org/papers/v12/pedregosa11a.html),
+   *Journal of Machine Learning Research*, vol. 12, no. 85, pp. 2825–2830, 2011.
+
+6. SciPy,
+   *SciPy 1.15.3 Reference Guide*,
+   [`scipy.stats.bootstrap`](https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.stats.bootstrap.html)
+   and [`scipy.stats.binomtest`](https://docs.scipy.org/doc/scipy-1.15.3/reference/generated/scipy.stats.binomtest.html).
+   Accessed Dec. 23, 2026.
+
+7. Q. McNemar,
+   [“Note on the sampling error of the difference between correlated proportions or percentages”](https://doi.org/10.1007/BF02295996),
+   *Psychometrika*, vol. 12, no. 2, pp. 153–157, 1947.
+
+8. S. Holm,
+   [“A Simple Sequentially Rejective Multiple Test Procedure”](https://www.jstor.org/stable/4615733),
+   *Scandinavian Journal of Statistics*, vol. 6, no. 2, pp. 65–70, 1979.
