@@ -1,0 +1,13 @@
+seeds: [42, 123, 666]
+datasets: [breast_cancer, mnist]
+models: [gaussian_nb, logistic_regression, linear_svm, decision_tree, random_forest, adaboost, dummy]
+folds: 3
+budget: 8
+test_fraction: 0.2
+mnist_cap: 5000
+training_sizes:
+  breast_cancer: [50, 100, 200, 300, full]
+  mnist: [100, 500, 1000, 2000, 5000]
+components: {pca: 9, lda: 9}
+noise_levels: [0, 0.05, 0.1, 0.2, 0.3]
+output: results
